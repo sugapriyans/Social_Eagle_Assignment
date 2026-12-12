@@ -1,0 +1,77 @@
+image:1
+
+{
+  "subject": "a middle-aged Tamil woman in a cotton Chettinad sari drawing a rice-flour kolam",
+  "setting": {
+    "place": "open central courtyard of a Chettinad mansion, Karaikudi, with Athangudi tiled floor and teak pillars",
+    "era": "present day",
+    "time_of_day": "first light, Margazhi month (December dawn)"
+  },
+  "lighting": "soft diffused dawn light falling into the courtyard from above, light mist",
+  "camera": { "shot": "wide shot", "lens": "35mm", "angle": "eye level" },
+  "palette": ["terracotta red", "ochre yellow", "rice white", "deep teak brown"],
+  "style": "documentary photograph, natural and unposed",
+  "aspect_ratio": "16:9",
+  "avoid": ["Bollywood glamour", "heavy jewellery", "generic 'Indian' decoration", "text or watermarks", "over-saturated colours"]
+}
+
+
+
+image:2
+
+{
+  "subject": "a middle-aged Tamil woman in a cotton Chettinad sari drawing a rice-flour kolam",
+  "setting": {
+    "place": "open central courtyard of a Chettinad mansion, Karaikudi, with Athangudi tiled floor and teak pillars",
+    "era": "present day",
+    "time_of_day": "evening sunset  may month summer"
+  },
+  "lighting": "soft diffused dawn light falling into the courtyard from above, light mist",
+  "camera": { "shot": "wide shot", "lens": "35mm", "angle": "eye level" },
+  "palette": ["terracotta red", "ochre yellow", "rice white", "deep teak brown"],
+  "style": "documentary photograph, natural and unposed",
+  "aspect_ratio": "16:9",
+  "avoid": ["Bollywood glamour", "heavy jewellery", "generic 'Indian' decoration", "text or watermarks", "over-saturated colours"]
+}
+
+
+image 3:
+
+{
+  "subject": "a middle-aged Tamil woman in a cotton Chettinad sari drawing a rice-flour kolam",
+  "setting": {
+    "place": "open central courtyard of a Chettinad mansion, Karaikudi, with Athangudi tiled floor and teak pillars",
+    "era": "present day",
+    "time_of_day": "first light, Margazhi month (December dawn)"
+  },
+  "lighting": "soft diffused dawn light falling into the courtyard from above, light mist",
+  "camera": { "shot": "close up", "lens": "35mm", "angle": "eye level" },
+  "palette": ["terracotta red", "ochre yellow", "rice white", "deep teak brown"],
+  "style": "documentary photograph, natural and unposed",
+  "aspect_ratio": "16:9",
+  "avoid": ["Bollywood glamour", "heavy jewellery", "generic 'Indian' decoration", "text or watermarks", "over-saturated colours"]
+}
+
+
+
+video generation:
+{
+  "subject": "a middle-aged Tamil woman in a cotton Chettinad sari drawing a rice-flour kolam",
+  "setting": {
+    "place": "open central courtyard of a Chettinad mansion, Karaikudi, with Athangudi tiled floor and teak pillars",
+    "era": "present day",
+    "time_of_day": "first light, Margazhi month (December dawn)"
+  },
+  "lighting": "soft diffused dawn light falling into the courtyard from above, light mist",
+  "camera": { "shot": "close up", "lens": "35mm", "angle": "eye level" },
+  "palette": ["terracotta red", "ochre yellow", "rice white", "deep teak brown"],
+  "style": "documentary photograph, natural and unposed",
+  "aspect_ratio": "16:9",
+  "avoid": ["Bollywood glamour", "heavy jewellery", "generic 'Indian' decoration", "text or watermarks", "over-saturated colours"]
+}
+
+"motion": {
+  "subject_motion": "her hand slowly drags a line of rice flour across the floor",
+  "camera_move": "slow push-in",
+  "duration_seconds": 5
+}

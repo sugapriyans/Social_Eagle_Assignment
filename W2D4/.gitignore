@@ -1,0 +1,4 @@
+# Uploaded PDFs stay on your machine
+uploads/
+__pycache__/
+.env

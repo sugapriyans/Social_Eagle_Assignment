@@ -1,0 +1,236 @@
+{
+  "name": "W3D3_Assignment",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3fe4a3c7-8694-4ac0-b200-cdfe2fefdbb0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/1zHtzJ3BULuwUgr6rqNhG4sXNdYouMlMi/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b8830a43-098c-42d6-aa5d-c71276be7a54",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FooE7ETD57sHiGJK",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "4b9ca8cf-89a4-4cc9-adf3-d814300184f9",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const titleCase = s => s.toLowerCase().replace(/\\b\\w/g, c => c.toUpperCase());\nconst clean = v => (v ?? '').toString().trim().replace(/\\s+/g, ' ');\n\nreturn $input.all().map(item => {\n  const r = item.json;\n  return {\n    json: {\n      Student_ID: clean(r.Student_ID).toUpperCase(),\n      Name: titleCase(clean(r.Name)),\n      Email: clean(r.Email).toLowerCase(),\n      Phone: clean(r.Phone).replace(/\\D/g, ''),\n      Course: titleCase(clean(r.Course)),\n      Fee_Paid: clean(r.Fee_Paid).toLowerCase(),\n      City: titleCase(clean(r.City)),\n      Enrolled_Date: clean(r.Enrolled_Date)\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "7efffdb7-88f2-41f9-a85a-1dfe7acd1647",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "00f4c38a-5818-44f7-b04c-62f330fb40cd",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "b834a4dd-19c3-45ac-a44d-cf92d702ad31",
+              "leftValue": "={{ $json.Fee_Paid }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        0
+      ],
+      "id": "9e8a97c3-d580-48ab-a5d8-b2be39845ce0",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        256
+      ],
+      "id": "89b0296b-35a1-4be4-a8b7-dd7e53cf441a",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "name": "students_clean.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1rq7TJfTk2gfTDVaQrg-H7Or5J8CAfqRj",
+          "mode": "list",
+          "cachedResultName": "W3D3",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1rq7TJfTk2gfTDVaQrg-H7Or5J8CAfqRj"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        288,
+        256
+      ],
+      "id": "17455526-83bd-40d8-90d6-ee6bbb790de3",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FooE7ETD57sHiGJK",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f4dbd9ba-2246-4dc8-a622-37d1ae7b1171",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3ac2e998e5dc77b0e3deb089b0aae7907a4c43748254bb57e2b23f872edce4ee"
+  },
+  "nodeGroups": [],
+  "id": "UvkmhWZvjK0GX6iv",
+  "tags": []
+}
